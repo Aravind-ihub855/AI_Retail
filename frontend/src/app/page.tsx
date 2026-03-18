@@ -58,31 +58,61 @@ function findReportContent(obj: any): string | null {
 
 // Transform structured inventory data into markdown table
 function formatInventoryResult(result: any): string | null {
-  const items = result?.items || (Array.isArray(result) ? result : null);
-  if (!items || !items[0]) return null;
-  
-  const first = items[0].json || items[0];
-  // More robust check: does this look like an inventory item?
-  const isInventory = (
-    'product_name' in first && 
-    ('current_stock' in first || 'reorder_level' in first || 'suggested_reorder' in first)
-  );
-  if (!isInventory) return null;
+  // Ultra-robust key normalization
+  const findVal = (data: any, target: string) => {
+    const keys = Object.keys(data);
+    const normalizedTarget = target.toLowerCase().replace(/[^a-z0-9]/g, '');
+    
+    for (const key of keys) {
+      const normalizedKey = key.toLowerCase().replace(/[^a-z0-9]/g, '');
+      if (normalizedKey === normalizedTarget) return data[key];
+      // Special cases for common keys
+      if (normalizedTarget === 'productname' && (normalizedKey === 'name' || normalizedKey === 'product')) return data[key];
+    }
+    return undefined;
+  };
 
-  let md = "## 📦 Inventory Optimization Report\n";
-  md += "*AI-driven analysis of stock levels and reorder suggestions*\n\n";
+  // Find the list of data
+  let dataList: any[] = [];
+  if (Array.isArray(result)) {
+    dataList = result;
+  } else if (result?.items && Array.isArray(result.items)) {
+    dataList = result.items;
+  } else if (result?.results && Array.isArray(result.results)) {
+    dataList = result.results;
+  } else if (result?.result) {
+    // Handle the "result" object or array
+    dataList = Array.isArray(result.result) ? result.result : [result.result];
+  } else if (typeof result === 'object' && result !== null) {
+    // If it's just a flat object but has product fields, treat as 1-row array
+    const hasProduct = findVal(result, 'productname') || findVal(result, 'productid');
+    if (hasProduct) dataList = [result];
+  }
+
+  if (dataList.length === 0) return null;
+
+  // Final check: does the first row look like inventory?
+  const first = dataList[0].json || dataList[0];
+  if (!findVal(first, 'productname') && !findVal(first, 'productid')) return null;
+
+  let md = `## 📦 Strategy Report: Inventory Optimization\n`;
+  md += `*Processed ${dataList.length} product(s) from AI workflow*\n\n`;
   md += "| Product | Category | Stock | Level | Status | Reorder |\n";
   md += "|:------- |:------- |:----- |:----- |:------ |:------- |\n";
   
-  items.forEach((item: any) => {
+  dataList.forEach((item: any) => {
     const d = item.json || item;
-    const stock = d.current_stock ?? 0;
-    const level = d.reorder_level ?? 0;
-    const status = d.status || (stock <= level ? 'Restock Required' : 'Normal');
-    const statusIcon = status === 'Restock Required' ? '🔴' : status === 'Overstock' ? '🔵' : '🟢';
-    const reorder = d.suggested_reorder > 0 ? `**${d.suggested_reorder}**` : '-';
+    const name = findVal(d, 'productname') || findVal(d, 'name') || 'Unknown';
+    const cat = findVal(d, 'category') || '-';
+    const stock = Number(findVal(d, 'currentstock') ?? 0);
+    const level = Number(findVal(d, 'reorderlevel') ?? 0);
+    const status = findVal(d, 'status') || (stock <= level ? 'Restock Required' : 'Normal');
+    const suggest = Number(findVal(d, 'suggestedreorder') || 0);
     
-    md += `| **${d.product_name}** | ${d.category || '-'} | ${stock} | ${level} | ${statusIcon} ${status} | ${reorder} |\n`;
+    const icon = status.toLowerCase().includes('restock') ? '🔴' : status.toLowerCase().includes('overstock') ? '🔵' : '🟢';
+    const reorderStr = suggest > 0 ? `**${suggest}**` : '-';
+    
+    md += `| **${name}** | ${cat} | ${stock} | ${level} | ${icon} ${status} | ${reorderStr} |\n`;
   });
   
   return md;

@@ -218,7 +218,7 @@ html, body {
   background: var(--bg-card);
   border-radius: 20px;
   border: 1px solid var(--border);
-  overflow: hidden;
+  overflow-x: auto;
   box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
 }
 
@@ -226,18 +226,20 @@ table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.88rem;
+  table-layout: auto;
 }
 
 th {
   background: #f8fafc;
   padding: 16px 20px;
   text-align: left;
-  font-weight: 700;
+  font-weight: 800;
   color: #64748b;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  font-size: 0.72rem;
-  border-bottom: 1px solid var(--border);
+  font-size: 0.7rem;
+  border-bottom: 2px solid #f1f5f9;
+  white-space: nowrap;
 }
 
 td {
@@ -245,9 +247,10 @@ td {
   border-bottom: 1px solid #f1f5f9;
   color: var(--text-primary);
   font-weight: 500;
+  vertical-align: middle;
 }
 
-tr:hover td { background: #fdfdfd; }
+tr:hover td { background: #f9fafb; }
 
 .td-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.8rem; }
 .td-primary { font-weight: 700; color: #0f172a; }
@@ -464,14 +467,34 @@ form { padding: 32px; overflow-y: auto; }
 .md-report li { margin-bottom: 0.4em; }
 
 .md-report table {
+  width: 100%;
   background: #ffffff;
   border: 1px solid #e2e8f0;
   border-radius: 12px;
   margin: 1.5em 0;
+  border-collapse: collapse;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.03);
 }
 
-.md-report th { background: #f8fafc; color: #64748b; }
-.md-report td { border-bottom: 1px solid #f1f5f9; }
+.md-report th { 
+  background: #f8fafc; 
+  color: #64748b; 
+  font-weight: 800;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  padding: 12px 16px;
+  border-bottom: 2px solid #f1f5f9;
+}
+
+.md-report td { 
+  border-bottom: 1px solid #f1f5f9; 
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  color: #334155;
+}
+
+.md-report tr:last-child td { border-bottom: none; }
 
 .md-report code {
   background: #f1f5f9;

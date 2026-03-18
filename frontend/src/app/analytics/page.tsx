@@ -141,9 +141,9 @@ export default function AnalyticsPage() {
   }
 
   const summary = [
-    { label: 'Total Revenue', value: `Rs.${totalRevenue.toLocaleString()}`, color: '#10b981', border: 'rgba(16,185,129,0.15)', bg: 'rgba(16,185,129,0.05)' },
-    { label: 'Total Cost', value: `Rs.${totalCost.toLocaleString()}`, color: '#f43f5e', border: 'rgba(244,63,94,0.15)', bg: 'rgba(244,63,94,0.05)' },
-    { label: 'Net Profit', value: `Rs.${totalProfit.toLocaleString()}`, color: '#818cf8', border: 'rgba(99,102,241,0.2)', bg: 'rgba(99,102,241,0.05)' },
+    { label: 'Total Revenue', value: `Rs.${totalRevenue.toLocaleString()}`, color: 'var(--emerald)', border: 'rgba(5,150,105,0.1)', bg: 'rgba(5,150,105,0.03)' },
+    { label: 'Total Cost', value: `Rs.${totalCost.toLocaleString()}`, color: 'var(--rose)', border: 'rgba(220,38,38,0.1)', bg: 'rgba(220,38,38,0.03)' },
+    { label: 'Net Profit', value: `Rs.${totalProfit.toLocaleString()}`, color: 'var(--accent)', border: 'rgba(79,70,229,0.1)', bg: 'rgba(79,70,229,0.03)' },
   ];
 
   return (
@@ -151,28 +151,28 @@ export default function AnalyticsPage() {
       <div className="page-header">
         <div>
           <h1 className="page-title"><span className="accent">Performance</span> Analytics</h1>
-          <p className="page-subtitle">sales and purchase aggregates with CRUD controls</p>
+          <p className="page-subtitle">Daily sales and purchase aggregates</p>
         </div>
         <div className="toolbar-actions">
           <button className="btn-ghost" onClick={loadRows}><RefreshCcw size={14} /> Refresh</button>
-          <button className="btn-primary" onClick={openCreateModal}><Plus size={14} /> Add Performance Row</button>
+          <button className="btn-primary" onClick={openCreateModal}><Plus size={14} /> Add Performance</button>
         </div>
       </div>
 
       {status && <div className={`status-banner ${status.type}`}>{status.message}</div>}
 
-      <div className="summary-strip">
+      <div className="kpi-grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)', marginBottom: 32 }}>
         {summary.map((item, index) => (
           <motion.div
             key={item.label}
-            className="summary-strip-item"
+            className="stat-card"
             style={{ background: item.bg, borderColor: item.border }}
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: index * 0.08 }}
           >
-            <p style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: item.color, marginBottom: 8 }}>{item.label}</p>
-            <p style={{ fontSize: '1.7rem', fontWeight: 900, letterSpacing: '-0.04em', color: '#fff' }}>{item.value}</p>
+            <p style={{ fontSize: '0.68rem', fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: item.color, marginBottom: 8 }}>{item.label}</p>
+            <p style={{ fontSize: '1.7rem', fontWeight: 900, letterSpacing: '-0.04em', color: '#0f172a' }}>{item.value}</p>
           </motion.div>
         ))}
       </div>

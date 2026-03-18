@@ -216,23 +216,25 @@ export default function ProductsPage() {
                   <td className="td-mono td-muted">{row.product_id}</td>
                   <td className="td-primary">{row.product_name}</td>
                   <td>
-                    <span style={{ color: '#94a3b8' }}>{row.category}</span>
-                    <span style={{ color: '#1e3a5f' }}> / {row.sub_category}</span>
+                    <span style={{ color: '#64748b' }}>{row.category}</span>
+                    <span style={{ color: '#cbd5e1' }}> / {row.sub_category}</span>
                   </td>
                   <td>{row.brand}</td>
                   <td style={{ textAlign: 'right' }}>Rs.{row.base_price}</td>
-                  <td style={{ textAlign: 'right' }}><span className="text-green" style={{ fontWeight: 700 }}>{row.discount_pct}%</span></td>
+                  <td style={{ textAlign: 'right' }}><span style={{ color: 'var(--emerald)', fontWeight: 700 }}>{row.discount_pct}%</span></td>
                   <td style={{ textAlign: 'right' }}><span className="td-primary" style={{ fontWeight: 800 }}>Rs.{row.final_price}</span></td>
-                  <td style={{ color: '#4b5e80', fontSize: '0.75rem' }}>{row.pricing_reason}</td>
+                  <td style={{ color: '#64748b', fontSize: '0.75rem' }}>{row.pricing_reason}</td>
                   <td>
-                    <div className="stock-bar-wrap">
-                      <div className="stock-bar-bg">
-                        <div
-                          className="stock-bar-fill"
-                          style={{ width: `${stockPct}%`, background: row.current_stock <= row.reorder_level ? '#f43f5e' : '#6366f1' }}
-                        />
-                      </div>
-                      <span className="td-mono" style={{ color: '#e2e8f0', minWidth: 32, textAlign: 'right' }}>{row.current_stock}</span>
+                    <div className="stock-bar-wrap" style={{ 
+                      width: 100, height: 6, background: '#f1f5f9', borderRadius: 10, overflow: 'hidden', display: 'flex' 
+                    }}>
+                      <div
+                        style={{ 
+                          width: `${stockPct}%`, 
+                          background: row.current_stock <= row.reorder_level ? 'var(--rose)' : 'var(--accent)',
+                          borderRadius: 10
+                        }}
+                      />
                     </div>
                   </td>
                   <td><span className={badgeCls}>{row.stock_status}</span></td>

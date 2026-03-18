@@ -182,21 +182,21 @@ export default function SuppliersPage() {
         <table>
           <thead>
             <tr>
-              <th>Purchase ID</th>
-              <th>Product</th>
-              <th>Category</th>
-              <th>Supplier</th>
-              <th>Type</th>
-              <th>Location</th>
-              <th style={{ textAlign: 'center' }}>Reliability</th>
-              <th style={{ textAlign: 'center' }}>Delivery</th>
-              <th style={{ textAlign: 'right' }}>Qty</th>
-              <th style={{ textAlign: 'right' }}>Unit Rs.</th>
-              <th style={{ textAlign: 'right' }}>Total Cost</th>
-              <th>Date</th>
-              <th style={{ textAlign: 'right' }}>Stock</th>
-              <th>Status</th>
-              <th style={{ textAlign: 'right' }}>Actions</th>
+              <th style={{ minWidth: 100 }}>Purchase ID</th>
+              <th style={{ minWidth: 160 }}>Product</th>
+              <th style={{ minWidth: 120 }}>Category</th>
+              <th style={{ minWidth: 160 }}>Supplier</th>
+              <th style={{ minWidth: 100 }}>Type</th>
+              <th style={{ minWidth: 140 }}>Location</th>
+              <th style={{ textAlign: 'center', minWidth: 100 }}>Reliability</th>
+              <th style={{ textAlign: 'center', minWidth: 80 }}>Delivery</th>
+              <th style={{ textAlign: 'right', minWidth: 80 }}>Qty</th>
+              <th style={{ textAlign: 'right', minWidth: 100 }}>Unit Rs.</th>
+              <th style={{ textAlign: 'right', minWidth: 120 }}>Total Cost</th>
+              <th style={{ minWidth: 110 }}>Date</th>
+              <th style={{ textAlign: 'right', minWidth: 80 }}>Stock</th>
+              <th style={{ minWidth: 120 }}>Status</th>
+              <th style={{ textAlign: 'right', minWidth: 120 }}>Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -216,32 +216,32 @@ export default function SuppliersPage() {
                 >
                   <td className="td-mono td-muted">{row.purchase_id}</td>
                   <td className="td-primary">{row.product_name}</td>
-                  <td style={{ color: '#4b5e80' }}>{row.category}</td>
-                  <td style={{ color: '#c7d2fe', fontWeight: 600 }}>{row.supplier_name}</td>
-                  <td style={{ color: '#374151', fontSize: '0.72rem' }}>{row.supplier_type}</td>
-                  <td style={{ color: '#4b5e80', fontSize: '0.75rem' }}>{row.city}, {row.state}</td>
+                  <td style={{ color: '#64748b' }}>{row.category}</td>
+                  <td style={{ color: 'var(--accent)', fontWeight: 700 }}>{row.supplier_name}</td>
+                  <td style={{ color: '#64748b', fontSize: '0.72rem' }}>{row.supplier_type}</td>
+                  <td style={{ color: '#94a3b8', fontSize: '0.75rem' }}>{row.city}, {row.state}</td>
                   <td style={{ textAlign: 'center' }}>
-                    <div className="stars" style={{ justifyContent: 'center' }}>
+                    <div className="stars" style={{ justifyContent: 'center', display: 'flex', gap: 2 }}>
                       {[...Array(5)].map((_, starIndex) => (
                         <Star
                           key={starIndex}
                           size={11}
                           fill={starIndex < row.reliability_score ? '#f59e0b' : 'transparent'}
-                          color={starIndex < row.reliability_score ? '#f59e0b' : '#1e3a5f'}
+                          color={starIndex < row.reliability_score ? '#f59e0b' : '#e2e8f0'}
                         />
                       ))}
                     </div>
                   </td>
                   <td style={{ textAlign: 'center' }}>
-                    <span className={fastDelivery ? 'badge badge-success' : 'badge badge-warning'} style={{ fontSize: '0.6rem' }}>
+                    <span className={fastDelivery ? 'badge badge-success' : 'badge badge-warning'} style={{ fontSize: '0.65rem' }}>
                       {row.avg_delivery_days}d
                     </span>
                   </td>
-                  <td className="td-mono" style={{ textAlign: 'right', color: '#e2e8f0' }}>{row.qty_purchased}</td>
-                  <td style={{ textAlign: 'right', color: '#4b5e80' }}>Rs.{row.purchase_price}</td>
-                  <td style={{ textAlign: 'right' }}><span style={{ color: '#fff', fontWeight: 700 }}>Rs.{row.total_cost?.toLocaleString()}</span></td>
+                  <td className="td-mono" style={{ textAlign: 'right', color: '#64748b' }}>{row.qty_purchased}</td>
+                  <td style={{ textAlign: 'right', color: '#94a3b8' }}>Rs.{row.purchase_price}</td>
+                  <td style={{ textAlign: 'right' }}><span style={{ color: '#0f172a', fontWeight: 800 }}>Rs.{row.total_cost?.toLocaleString()}</span></td>
                   <td className="td-muted">{row.purchase_date ? new Date(row.purchase_date).toLocaleDateString('en-IN') : '-'}</td>
-                  <td className="td-mono" style={{ textAlign: 'right', color: '#e2e8f0' }}>{row.current_stock}</td>
+                  <td className="td-mono" style={{ textAlign: 'right', color: '#64748b' }}>{row.current_stock}</td>
                   <td><span className={badgeCls}>{row.stock_status}</span></td>
                   <td>
                     <div className="row-actions">

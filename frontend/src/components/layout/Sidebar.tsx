@@ -28,8 +28,8 @@ export default function Sidebar() {
 
       {/* Nav */}
       <nav className="sidebar-nav">
-        <p style={{ fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#1e3a5f', padding: '8px 14px 4px', marginBottom: 4 }}>
-          Main Menu
+        <p style={{ fontSize: '0.65rem', fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#94a3b8', padding: '8px 16px 4px', marginBottom: 4 }}>
+          Executive Suite
         </p>
         {nav.map(item => {
           const active = pathname === item.href;
@@ -45,14 +45,16 @@ export default function Sidebar() {
       {/* Footer badge */}
       <div className="sidebar-footer">
         <div className="ai-badge">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 6 }}>
-            <Zap size={12} color="#818cf8" />
-            <span style={{ fontSize: '0.65rem', fontWeight: 700, color: '#818cf8', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-              AI Engine Active
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
+            <div style={{ padding: 4, background: 'rgba(79,70,229,0.1)', borderRadius: 6, display: 'flex' }}>
+              <Zap size={10} color="var(--accent)" />
+            </div>
+            <span style={{ fontSize: '0.62rem', fontWeight: 800, color: 'var(--accent)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
+              Core Intelligence
             </span>
           </div>
-          <p style={{ fontSize: '0.68rem', color: '#374151', lineHeight: 1.5 }}>
-            Monitoring demand & inventory patterns 24/7
+          <p style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5, fontWeight: 500 }}>
+            Live analytics & strategy pipeline active
           </p>
         </div>
       </div>
